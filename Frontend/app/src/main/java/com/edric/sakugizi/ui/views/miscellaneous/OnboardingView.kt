@@ -1,4 +1,4 @@
-package com.edric.sakugizi.ui.views
+package com.edric.sakugizi.ui.views.miscellaneous
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
