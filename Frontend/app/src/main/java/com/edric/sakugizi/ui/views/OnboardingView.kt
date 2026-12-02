@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.IntroArt
@@ -45,6 +46,7 @@ import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDotActive
 import com.edric.sakugizi.ui.theme.SakuDotInactive
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuOnboardingLavender
@@ -85,9 +87,13 @@ private val onboardingSlides = listOf(
  */
 @Composable
 fun OnboardingView(
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    initialPage: Int = 0
 ) {
-    val pagerState = rememberPagerState(pageCount = { onboardingSlides.size })
+    val pagerState = rememberPagerState(
+        initialPage = initialPage.coerceIn(0, onboardingSlides.lastIndex),
+        pageCount = { onboardingSlides.size }
+    )
     val scope = rememberCoroutineScope()
 
     Box(
@@ -278,5 +284,29 @@ fun OnboardingView(
                 )
             }
         }
+    }
+}
+
+@Preview(name = "Slide 1", showBackground = true, showSystemUi = true)
+@Composable
+private fun OnboardingSlide1Preview() {
+    SakuGiziTheme {
+        OnboardingView(onComplete = {}, initialPage = 0)
+    }
+}
+
+@Preview(name = "Slide 2", showBackground = true, showSystemUi = true)
+@Composable
+private fun OnboardingSlide2Preview() {
+    SakuGiziTheme {
+        OnboardingView(onComplete = {}, initialPage = 1)
+    }
+}
+
+@Preview(name = "Slide 3", showBackground = true, showSystemUi = true)
+@Composable
+private fun OnboardingSlide3Preview() {
+    SakuGiziTheme {
+        OnboardingView(onComplete = {}, initialPage = 2)
     }
 }

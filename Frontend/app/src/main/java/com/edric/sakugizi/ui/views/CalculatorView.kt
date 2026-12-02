@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.FoodArt
@@ -60,11 +61,13 @@ import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDestructiveSoftBg
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
 import com.edric.sakugizi.ui.theme.SakuFoodTileBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -85,9 +88,10 @@ import kotlin.math.roundToInt
 @Composable
 fun CalculatorView(
     loggedIn: Boolean,
-    onShowResult: (UiNutritionItem) -> Unit
+    onShowResult: (UiNutritionItem) -> Unit,
+    initialMode: String = "Cari Nama Makanan"
 ) {
-    var mode by remember { mutableStateOf("Cari Nama Makanan") }
+    var mode by remember { mutableStateOf(initialMode) }
     var filter by remember { mutableStateOf("Populer") }
     var searchQuery by remember { mutableStateOf("") }
     var chosenFood by remember { mutableStateOf<UiNutritionItem?>(null) }
@@ -620,6 +624,40 @@ fun CalculatorView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 12.dp)
+            )
+        }
+    }
+}
+
+@Preview(name = "Cari Makanan (Tamu)", showBackground = true, showSystemUi = true)
+@Composable
+private fun CalculatorSearchGuestPreview() {
+    SakuGiziTheme {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = SakuCanvasBg
+        ) {
+            CalculatorView(
+                loggedIn = false,
+                onShowResult = {},
+                initialMode = "Cari Nama Makanan"
+            )
+        }
+    }
+}
+
+@Preview(name = "Racik Bahan (Akun Aktif)", showBackground = true, showSystemUi = true)
+@Composable
+private fun CalculatorRacikBahanPreview() {
+    SakuGiziTheme {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = SakuCanvasBg
+        ) {
+            CalculatorView(
+                loggedIn = true,
+                onShowResult = {},
+                initialMode = "Racik Bahan"
             )
         }
     }

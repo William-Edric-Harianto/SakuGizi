@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.AuthMode
@@ -59,11 +60,13 @@ import com.edric.sakugizi.ui.components.SakuSecondaryButton
 import com.edric.sakugizi.ui.components.SakuTextField
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDragHandle
 import com.edric.sakugizi.ui.theme.SakuFatBg
 import com.edric.sakugizi.ui.theme.SakuFatText
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.ui.theme.SakuScrim
@@ -99,95 +102,106 @@ fun LoginGateBottomSheet(
             )
         }
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Saku mascot with floating lavender calendar badge
-            Box(contentAlignment = Alignment.Center) {
-                SakuMascot(small = false)
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .offset(x = 8.dp, y = (-12).dp)
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(SakuFatBg)
-                        .border(2.dp, Color.White, RoundedCornerShape(14.dp)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    SakuIcon(name = "Rencana", tint = SakuFatText, modifier = Modifier.size(20.dp))
-                }
-            }
+        LoginGateBottomSheetContent(
+            onDismiss = onDismiss,
+            onSelectAuth = onSelectAuth
+        )
+    }
+}
 
-            Spacer(Modifier.height(16.dp))
-            Text(
-                text = "Yuk, Masuk Dulu!",
-                fontFamily = SakuHeadingFontFamily,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 26.sp,
-                color = SakuPrimaryText,
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = "Untuk menyimpan catatan makan, isi kulkas, anggaran, dan rencana makanmu, kamu perlu akun SakuGizi dulu.",
-                fontFamily = SakuBodyFontFamily,
-                fontSize = 14.sp,
-                lineHeight = 23.sp,
-                color = SakuSecondaryText,
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(16.dp))
+@Composable
+private fun LoginGateBottomSheetContent(
+    onDismiss: () -> Unit,
+    onSelectAuth: (AuthMode) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 24.dp)
+            .padding(bottom = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Saku mascot with floating lavender calendar badge
+        Box(contentAlignment = Alignment.Center) {
+            SakuMascot(small = false)
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SakuWarningAltBg)
-                    .padding(12.dp)
-            ) {
-                Text(
-                    text = "Pratinjau tanpa backend: masuk dan daftar hanya simulasi lokal di perangkat ini.",
-                    fontFamily = SakuBodyFontFamily,
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp,
-                    color = SakuWarningText,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-            Spacer(Modifier.height(18.dp))
-            SakuPrimaryButton(
-                text = "Masuk ke Akun",
-                onClick = { onSelectAuth(AuthMode.Masuk) },
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(12.dp))
-            SakuSecondaryButton(
-                text = "Daftar Akun Baru",
-                onClick = { onSelectAuth(AuthMode.Daftar) },
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(8.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clip(CircleShape)
-                    .clickable(onClick = onDismiss),
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 8.dp, y = (-12).dp)
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(SakuFatBg)
+                    .border(2.dp, Color.White, RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "Nanti saja, lanjut pakai Kalkulator",
-                    fontFamily = SakuBodyFontFamily,
-                    fontSize = 14.sp,
-                    color = SakuSecondaryText
-                )
+                SakuIcon(name = "Rencana", tint = SakuFatText, modifier = Modifier.size(20.dp))
             }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = "Yuk, Masuk Dulu!",
+            fontFamily = SakuHeadingFontFamily,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 26.sp,
+            color = SakuPrimaryText,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = "Untuk menyimpan catatan makan, isi kulkas, anggaran, dan rencana makanmu, kamu perlu akun SakuGizi dulu.",
+            fontFamily = SakuBodyFontFamily,
+            fontSize = 14.sp,
+            lineHeight = 23.sp,
+            color = SakuSecondaryText,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(16.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(SakuWarningAltBg)
+                .padding(12.dp)
+        ) {
+            Text(
+                text = "Pratinjau tanpa backend: masuk dan daftar hanya simulasi lokal di perangkat ini.",
+                fontFamily = SakuBodyFontFamily,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                color = SakuWarningText,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        Spacer(Modifier.height(18.dp))
+        SakuPrimaryButton(
+            text = "Masuk ke Akun",
+            onClick = { onSelectAuth(AuthMode.Masuk) },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(12.dp))
+        SakuSecondaryButton(
+            text = "Daftar Akun Baru",
+            onClick = { onSelectAuth(AuthMode.Daftar) },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(8.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onDismiss),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Nanti saja, lanjut pakai Kalkulator",
+                fontFamily = SakuBodyFontFamily,
+                fontSize = 14.sp,
+                color = SakuSecondaryText
+            )
         }
     }
 }
@@ -398,6 +412,75 @@ fun AuthView(
                     }
                     .padding(horizontal = 4.dp, vertical = 6.dp)
             )
+        }
+    }
+}
+
+@Preview(name = "Masuk (S11)", showBackground = true, showSystemUi = true)
+@Composable
+private fun AuthViewLoginPreview() {
+    SakuGiziTheme {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = SakuCanvasBg
+        ) {
+            AuthView(
+                mode = AuthMode.Masuk,
+                onModeChange = {},
+                onBack = {},
+                onComplete = { _, _, _ -> }
+            )
+        }
+    }
+}
+
+@Preview(name = "Daftar (S12)", showBackground = true, showSystemUi = true)
+@Composable
+private fun AuthViewRegisterPreview() {
+    SakuGiziTheme {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = SakuCanvasBg
+        ) {
+            AuthView(
+                mode = AuthMode.Daftar,
+                onModeChange = {},
+                onBack = {},
+                onComplete = { _, _, _ -> }
+            )
+        }
+    }
+}
+
+@Preview(name = "Login Gate Sheet (S10)", showBackground = true, showSystemUi = true)
+@Composable
+private fun LoginGateBottomSheetPreview() {
+    SakuGiziTheme {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(SakuScrim),
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            Surface(
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                color = SakuCardSurface,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        modifier = Modifier
+                            .padding(top = 14.dp, bottom = 10.dp)
+                            .size(width = 40.dp, height = 4.dp)
+                            .clip(CircleShape)
+                            .background(SakuDragHandle)
+                    )
+                    LoginGateBottomSheetContent(
+                        onDismiss = {},
+                        onSelectAuth = {}
+                    )
+                }
+            }
         }
     }
 }
